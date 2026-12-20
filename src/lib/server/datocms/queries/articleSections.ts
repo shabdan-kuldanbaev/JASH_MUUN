@@ -48,6 +48,11 @@ const QUERY = /* GraphQL */ `
   }
 `;
 
+function httpsUrl(value: string | null): string | null {
+  const v = value?.trim();
+  return v && /^https:\/\/\S+$/.test(v) ? v : null;
+}
+
 // `kicker` parsing is centralized in ../sectionVariants.ts (token registry
 // documented there). Every normalized section carries the full SectionVariants.
 function normalize(sections: DatoSection[]): ArticleSection[] {
@@ -70,7 +75,8 @@ function normalize(sections: DatoSection[]): ArticleSection[] {
           type: 'photo',
           image: s.image,
           imageSecondary: s.imageSecondary,
-          caption: s.caption ?? ''
+          caption: s.caption ?? '',
+          file: variants.download ? httpsUrl(s.body) : null
         });
         break;
       case 'text':

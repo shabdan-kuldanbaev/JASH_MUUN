@@ -16,12 +16,14 @@
    *   edges, slow steam wisps and a simmer glow on photos.
    * Consecutive `strip` photos cluster into a contact sheet; `even` makes a
    * diptych equal-column; `coda` styles a closing envoi; `petroglyph:<n>` puts
-   * a rock-art watermark in the side margin (wide viewports only).
+   * a rock-art watermark in the side margin (wide viewports only); `download`
+   * turns a photo into a preview linking to the file in its body (poster PDF).
    */
   import type { ArticleSection, SectionMood } from '$lib/types/datocms';
   import { asset } from '$app/paths';
   import CmsImage from '$cms/CmsImage.svelte';
   import { reveal } from '$lib/actions/reveal';
+  import { m } from '$i18n';
 
   let { sections }: { sections: ArticleSection[] } = $props();
 
@@ -126,6 +128,15 @@
             sizes="(min-width: 1200px) 470px, 100vw"
           />
         </div>
+      {:else if section.image && section.file}
+        <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external CMS asset URL -->
+        <a class="plate-file" href={section.file} target="_blank" rel="noopener">
+          <CmsImage
+            image={section.image}
+            alt={section.caption || articleTitle}
+            sizes="(min-width: 1200px) 760px, 100vw"
+          />
+        </a>
       {:else if section.image}
         <CmsImage
           image={section.image}
@@ -134,6 +145,13 @@
         />
       {/if}
       {#if section.caption}<figcaption>{section.caption}</figcaption>{/if}
+      {#if section.file}
+        <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external CMS asset URL -->
+        <a class="plate-download" href={section.file} target="_blank" rel="noopener">
+          {m.article_download_pdf()}
+          <span aria-hidden="true">↓</span>
+        </a>
+      {/if}
     </figure>
   {:else if section.type === 'text'}
     <section
@@ -294,6 +312,41 @@
   }
   .plate--lead {
     margin-top: 0;
+  }
+  .plate-file {
+    display: block;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .plate-file :global(img) {
+    box-shadow:
+      0 1px 0 var(--line),
+      0 18px 40px -24px rgb(26 26 26 / 0.35);
+    transition: transform 0.4s ease;
+  }
+  .plate-file:hover :global(img) {
+    transform: translateY(-3px);
+  }
+  .plate-download {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 18px;
+    padding-bottom: 4px;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--madder);
+  }
+  .plate-download:hover {
+    color: var(--madder);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plate-file :global(img) {
+      transition: none;
+    }
   }
   .plate figcaption {
     margin-top: 16px;
