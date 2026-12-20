@@ -45,3 +45,11 @@ kiiz_assets/
 kiiz-article-design.html
 nuno-practice-design.html
 kiyiz-practice-design.html
+
+# DatoCMS alt audit output (do not commit)
+alt-audit.csv
+backup-uploads-metadata.json
+alt-todo-editor.csv
+
+# Raw kyl-arkan source media (uploaded to DatoCMS/Mux, not served from repo)
+kyl-arkan/
