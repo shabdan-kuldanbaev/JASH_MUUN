@@ -1,5 +1,6 @@
 import { datoRequest } from '../client';
 import { LOCALIZED_ALT } from '../fragments';
+import { parseSectionVariants } from '../sectionVariants';
 import type { ArchiveItem } from '$lib/types/datocms';
 import { datoKey } from '$lib/imgix';
 import { CMS_FALLBACK_LOCALE, resolveContentLocale } from '$lib/i18n';
@@ -63,6 +64,7 @@ const QUERY = /* GraphQL */ `
       pageSections {
         __typename
         ... on SectionRecord {
+          kicker
           image ${IMG}
           imageSecondary ${IMG}
         }
@@ -87,6 +89,7 @@ interface RawStage {
 
 interface RawSection {
   __typename: string;
+  kicker?: string | null;
   image: RawImage | null;
   imageSecondary: RawImage | null;
   items?: RawStage[] | null;
@@ -131,6 +134,7 @@ function collectImages(
   if (sections) {
     for (const sec of sections) {
       if (sec.__typename !== 'SectionRecord') continue;
+      if (parseSectionVariants(sec.kicker ?? null).download) continue;
       imgs.push(sec.image, sec.imageSecondary);
       if (sec.items) {
         for (const it of sec.items) {

@@ -15,6 +15,9 @@ import type { SectionMood, SectionPetroglyph, SectionVariants } from '$lib/types
  * - `even`                     — diptych renders as equal 1fr/1fr columns
  *                                (for same-orientation pairs)
  * - `coda`                     — closing envoi treatment for a text section
+ * - `download`                 — photo becomes a download preview: `body` holds
+ *                                the file URL (e.g. a poster PDF); the image is
+ *                                kept out of the visual archive
  * - `petroglyph:<n>[:heritage]` — margin watermark from
  *                                static/assets/petroglyphs/<n>.svg, optional
  *                                warm heritage tint (wide viewports only)
@@ -50,6 +53,7 @@ export function parseSectionVariants(kicker: string | null): SectionVariants {
     strip: has('strip'),
     even: has('even'),
     coda: has('coda'),
+    download: has('download'),
     petroglyph
   };
 }

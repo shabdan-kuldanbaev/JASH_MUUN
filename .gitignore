@@ -53,3 +53,7 @@ alt-todo-editor.csv
 
 # Raw kyl-arkan source media (uploaded to DatoCMS/Mux, not served from repo)
 kyl-arkan/
+
+# Horse-care article source media (uploaded to DatoCMS, not served from repo)
+jylky/
+new_task/

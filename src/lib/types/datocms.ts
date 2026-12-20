@@ -107,6 +107,8 @@ export interface SectionVariants {
   even: boolean;
   /** Closing envoi treatment for a text section. */
   coda: boolean;
+  /** Photo is a preview of a downloadable file (URL in `file`). */
+  download: boolean;
   petroglyph: SectionPetroglyph | null;
 }
 
@@ -119,6 +121,8 @@ export type ArticleSection = SectionVariants &
         /** Second frame → the photo renders as a diptych with one shared caption. */
         imageSecondary: DatoImage | null;
         caption: string;
+        /** Downloadable file behind the preview (`download` token + https URL in body). */
+        file: string | null;
       }
     | { type: 'text'; heading: string; body: string }
     | { type: 'photoText'; image: DatoImage | null; heading: string; body: string }
